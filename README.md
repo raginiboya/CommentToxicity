@@ -229,7 +229,12 @@ This class imbalance is an important limitation of the current model and can be 
 
 ## How to Run the Application
 
-1. Clone or download the project repository.
+1. Clone the repository:
+
+```bash
+git clone https://github.com/raginiboya/CommentToxicity.git
+cd CommentToxicity
+```
 
 2. Open the project folder in VS Code.
 
@@ -260,6 +265,8 @@ comment_text
 ```
 
 Click **Run Bulk Prediction** and download the generated prediction results using the **Download Prediction Results** button.
+
+The app labels a comment with a toxicity category when the model's predicted probability for that label is above **0.5** (the same threshold is used for bulk prediction).
 
 ## Business Use Cases
 
@@ -296,8 +303,7 @@ CommentToxicity/
 │
 ├── data/
 │   ├── app.py
-│   ├── train.csv
-│   ├── test.csv
+│   ├── utils.py
 │   ├── toxcity_detection.ipynb
 │   ├── toxcity_detection_model.h5
 │   └── tokenizer.pkl
@@ -309,8 +315,8 @@ CommentToxicity/
 ### File Description
 
 * **app.py** – Streamlit web application for single and bulk toxicity prediction.
-* **train.csv** – Training dataset used to develop the model.
-* **test.csv** – Test dataset used for bulk prediction.
+* **utils.py** – Helper functions used by the app.
+* **train.csv / test.csv** – Training and test datasets; not committed to this repository, download them as described under Dataset Access and place them in `data/`.
 * **toxcity_detection.ipynb** – Notebook containing data exploration, preprocessing, model training, and evaluation.
 * **toxcity_detection_model.h5** – Saved trained LSTM model.
 * **tokenizer.pkl** – Saved tokenizer used to preprocess new comments.
